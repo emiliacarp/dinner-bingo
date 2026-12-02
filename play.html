@@ -203,7 +203,8 @@ if (typeof module !== "undefined") module.exports = Codec;
 
 <script>
 /* ===== The ONE place to put the real App Store link once the app is live. ===== */
-const APP_STORE_URL = "https://apps.apple.com/app/id6840918136";
+const IS_ANDROID = /Android/.test(navigator.userAgent || "");
+const APP_STORE_URL = IS_ANDROID ? "https://play.google.com/store/apps/details?id=com.skillecta.dinnerbingo" : "https://apps.apple.com/app/id6840918136";
 
 const MODES = { line: "Classic line", corners: "Four corners", blackout: "Blackout" };
 const ROWS = [0,1,2,3,4].map(r => [0,1,2,3,4].map(c => r*5+c));
@@ -276,7 +277,7 @@ function render() {
     </div>
     <a class="app" href="${APP_STORE_URL}" target="_blank" rel="noopener">
       <img src="icon.png" alt="">
-      <div><b>Get Christmas Dinner Bingo for iPhone</b>Make your own squares. Deal a card to everyone at the table.</div>
+      <div><b>Get Christmas Dinner Bingo for ${IS_ANDROID ? "Android" : "iPhone"}</b>Make your own squares. Deal a card to everyone at the table.</div>
       <span class="get">Get</span>
     </a>
     <p class="fine">Tap a square when it happens. Hold to read it. Your marks stay on this phone.<br>
